@@ -213,10 +213,8 @@
     .conversation-synthesis strong{display:block;margin-top:34px;color:white;font-family:var(--mono);
       font-size:clamp(10px,1.3vw,14px);font-weight:500;letter-spacing:.1em}
     @keyframes conversationMarquee{to{transform:translateX(-50%)}}
-    @media(hover:hover) and (pointer:fine){
-      .conversation-exhibition:hover .conversation-track{animation-play-state:paused}
-    }
     .conversation-exhibition.details-open .conversation-track{animation-play-state:paused}
+    .conversation-track.is-click-paused{animation-play-state:paused}
     .section{padding:130px 0}
     .school-question-title{margin-top:28px}
 
@@ -1039,6 +1037,13 @@
       loopSequence.setAttribute('inert', '');
       loopSequence.querySelectorAll('details').forEach(detail => { detail.open = false; });
       conversationTrack.appendChild(loopSequence);
+
+      const conversationSlideshow = conversationExhibition.querySelector('.conversation-slideshow');
+      if (conversationSlideshow) {
+        conversationSlideshow.addEventListener('click', () => {
+          conversationTrack.classList.toggle('is-click-paused');
+        });
+      }
 
       const slideDetails = conversationSequence.querySelectorAll('.academic-slide-details');
       const updateDetailsPause = () => {
