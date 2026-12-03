@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathfinder | The Future of Human Thinking</title>
+  <meta name="description" content="Pathfinder explores how young people develop sound judgement and independent reasoning through scholar conversations and empirical research.">
+  <meta name="theme-color" content="#080808">
+  <link rel="canonical" href="https://www.wepathfinder.com">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.wepathfinder.com">
+  <meta property="og:title" content="Pathfinder | Independent Thinkers">
+  <meta property="og:description" content="Pathfinder explores how young people develop sound judgement and independent reasoning through scholar conversations and empirical research.">
+  <meta property="og:image" content="https://www.wepathfinder.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23080808'/%3E%3Ctext x='32' y='46' text-anchor='middle' fill='%23F3EFE6' font-family='Georgia' font-size='44'%3EP%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js-reveal');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#080808; --soft-black:#141414; --graphite:#252525;
+      --white:#FFFFFF; --warm-white:#F5F4F0; --grey:#B8B8B8;
+      --muted:#666666; --light-line:#DADADA; --dark-line:#343434;
+      --editorial-ivory:#F3EFE6;
+      --line:var(--light-line);
+      --sans:'Manrope',sans-serif; --serif:'Newsreader',serif; --mono:'DM Mono',monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body,header,main,section,nav,footer,div,p,h1,h2,h3,span,a,button{min-width:0}
+    p,h1,h2,h3,.institution-list strong{overflow-wrap:normal;word-break:normal}
+    html{scroll-behavior:smooth;overflow-x:clip}
+    body{font-family:var(--sans);color:var(--ink);background:var(--warm-white);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    img{display:block;max-width:100%}
+    [hidden]{display:none!important}
+    :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    button:not(.conversation-button){border-radius:999px;backdrop-filter:blur(16px) saturate(145%);
+      -webkit-backdrop-filter:blur(16px) saturate(145%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+      transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+    button:not(.conversation-button):active{transform:scale(.97)}
+    section[id]{scroll-margin-top:104px}
+    .skip-link{position:fixed;z-index:5000;top:10px;left:10px;padding:12px 16px;
+      background:var(--warm-white);color:var(--ink);transform:translateY(-160%);transition:transform .2s ease}
+    .skip-link:focus{transform:translateY(0)}
+    .container{width:min(1240px,calc(100% - 48px));margin-inline:auto}
+    .mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em}
+    .nav{position:fixed;z-index:1000;top:18px;left:50%;transform:translateX(-50%);
+      width:min(1240px,calc(100% - 36px));height:72px;padding:0 14px 0 24px;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(245,244,240,.76);border:1px solid rgba(255,255,255,.62);color:var(--ink);
+      backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);
+      border-radius:0;box-shadow:0 12px 36px rgba(8,8,8,.12),inset 0 1px 0 rgba(255,255,255,.78);
+      transition:opacity .2s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+    .nav.nav--dark{background:rgba(8,8,8,.72);border-color:rgba(255,255,255,.24);color:white}
+    .nav.nav--dark .brand{color:white}
+    .brand{font-family:var(--serif);font-size:26px;letter-spacing:-.04em;color:var(--ink)}
+    .brand i{color:inherit;font-style:normal}
+    .nav-links{display:flex;align-items:center;gap:clamp(12px,1.35vw,22px);list-style:none}
+    .nav-links a{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+    .nav-links a:hover{color:var(--graphite)}
+    .nav.nav--dark .nav-links a:hover{color:var(--editorial-ivory)}
+    .nav-cta{height:44px;padding:0 18px;border:0;border-radius:0;backdrop-filter:none;
+      -webkit-backdrop-filter:none;box-shadow:none;background:var(--ink);color:white;
+      display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;cursor:pointer}
+    .nav.nav--dark .nav-cta{background:var(--editorial-ivory);color:var(--ink)}
+    .mobile-menu .brand,.footer-inner .brand{color:white}
+    .menu-btn{display:none;min-width:48px;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:0;
+      backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;background:transparent;color:var(--ink);cursor:pointer}
+    .nav.nav--dark .menu-btn{border-color:rgba(255,255,255,.38);background:transparent;color:white}
+    .hero{min-height:100vh;min-height:100svh;height:auto;background-color:var(--ink);
+      background-image:linear-gradient(90deg,rgba(8,8,8,.98) 0%,rgba(8,8,8,.94) 45%,rgba(8,8,8,.6) 72%,rgba(8,8,8,.25) 100%),
+        url('images/brain-and-ideas-hero.jpg');
+      background-repeat:no-repeat;background-position:center,right clamp(16px,5vw,72px) center;
+      background-size:100% 100%,auto 82%;color:white;position:relative;overflow:hidden;
+      display:flex;align-items:flex-end;padding:156px 0 52px}
+    .hero:before{content:"";position:absolute;inset:0;background:
+      linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:88px 88px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
+    .hero-content{position:relative;z-index:2}
+    .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;color:rgba(255,255,255,.72)}
+    .hero h1{max-width:1050px;margin-top:30px;font-family:var(--serif);
+      font-size:clamp(60px,7.2vw,108px);line-height:.92;font-weight:400;letter-spacing:-.055em}
+    .hero h1 em{color:var(--editorial-ivory);font-weight:400;font-style:italic;
+      text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.12em}
+    .hero-bottom{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:42px}
+    .hero-lead{max-width:660px}
+    .hero-bottom p{max-width:610px;color:rgba(255,255,255,.78);font-size:18px;line-height:1.65}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px}
+    .hero-primary{display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:56px;padding:0 22px;
+      border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.84);color:var(--ink);font-size:12px;font-weight:700;
+      text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:background .2s ease,color .2s ease}
+    .hero-primary:hover{background:rgba(243,239,230,.94);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 24px rgba(255,255,255,.12)}
+    .hero-secondary{display:inline-flex;align-items:center;gap:12px;padding:10px 0;color:rgba(255,255,255,.82);
+      border-bottom:1px solid rgba(255,255,255,.42);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+    .hero-secondary:hover{color:var(--editorial-ivory);border-color:var(--editorial-ivory)}
+    .snapshot-card{display:block;padding:18px 20px 14px;border:1px solid rgba(255,255,255,.34);color:white;
+      background:rgba(255,255,255,.025);transition:background .2s ease,border-color .2s ease}
+    .snapshot-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.72)}
+    .snapshot-title{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;color:rgba(255,255,255,.76);font-family:var(--mono);
+      font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+    .snapshot-title span{color:rgba(255,255,255,.55);text-align:right}
+    .snapshot-copy{padding:16px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18);
+      color:rgba(255,255,255,.78);font-size:14px;line-height:1.6}
+    .snapshot-link{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;
+      color:rgba(255,255,255,.62);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    .institution-band{position:relative;isolation:isolate;margin-top:34px;padding:0 24px 18px;color:var(--ink)}
+    .institution-band:before{position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;content:"";
+      transform:translateX(-50%);background:var(--warm-white)}
+    .institution-label{padding:16px 0 12px;color:var(--graphite);font-size:11px}
+    .institution-list{overflow:hidden;border-top:1px solid rgba(8,8,8,.14)}
+    .institution-track{display:flex;width:max-content;animation:institutionMarquee 40s linear infinite}
+    .institution-sequence{display:flex;flex:0 0 auto;align-items:center;gap:clamp(32px,5vw,72px);
+      padding-right:clamp(32px,5vw,72px)}
+    .institution-sequence>div{flex:0 0 clamp(190px,22vw,260px);min-height:108px;padding:14px 0 12px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+    .institution-logo{height:44px;margin-bottom:10px;display:flex;align-items:center}
+    .institution-logo img{display:block;width:auto;max-width:150px;height:44px;object-fit:contain;object-position:left center}
+    .institution-logo--shield img{width:44px}
+    .institution-logo--seal img{width:44px;border-radius:50%}
+    .institution-logo--crest img{width:150px;height:44px}
+    .institution-logo--rutgers img{width:150px;height:44px;object-fit:cover;object-position:center 43%}
+    .institution-list strong{font-family:var(--serif);font-size:clamp(16px,1.5vw,22px);font-weight:400;line-height:1.05}
+    .institution-list span{display:block;margin-top:5px;color:var(--muted);font-family:var(--mono);
+      font-size:11px;line-height:1.5;text-transform:uppercase;letter-spacing:.06em}
+    .institution-note{padding:10px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+    @keyframes institutionMarquee{to{transform:translateX(-50%)}}
+    @media(hover:hover) and (pointer:fine){
+      .institution-band:hover .institution-track{animation-play-state:paused}
+    }
+    #foundation.section{padding:0}
+    .conversation-exhibition{position:relative;left:50%;width:100vw;margin-top:0;scroll-margin-top:104px;
+      padding:0 0 68px;transform:translateX(-50%);overflow:hidden;background:var(--ink);color:var(--white)}
+    .conversation-exhibition-head{width:100%;margin:0;padding:clamp(76px,9vw,124px) 24px clamp(48px,6vw,76px);
+      background:var(--warm-white);color:var(--ink)}
+    .conversation-editorial-inner{width:min(1240px,100%);margin:0 auto}
+    .conversation-editorial-label{display:flex;align-items:center;gap:12px;color:var(--muted);
+      font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+    .conversation-editorial-label:before{width:30px;height:1px;background:currentColor;content:""}
+    .conversation-editorial-opening{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.55fr);
+      gap:clamp(40px,7vw,100px);align-items:end;margin-top:clamp(42px,5vw,68px)}
+    .conversation-editorial-title{max-width:860px;font-family:var(--serif);
+      font-size:clamp(64px,7vw,96px);font-weight:400;line-height:.94;letter-spacing:-.05em}
+    .conversation-editorial-support{max-width:340px;margin:0 0 8px;padding-left:clamp(18px,2.5vw,32px);
+      border-left:1px solid var(--light-line);color:var(--graphite);font-size:16px;line-height:1.75}
+    .conversation-editorial-question{display:grid;grid-template-columns:minmax(100px,.42fr) minmax(0,1.58fr);
+      gap:clamp(28px,6vw,84px);margin-top:clamp(88px,10vw,142px);padding-top:clamp(22px,2.8vw,36px);
+      border-top:1px solid var(--light-line)}
+    .conversation-editorial-question h3{grid-column:2;max-width:960px;font-family:var(--serif);
+      font-size:clamp(56px,6vw,82px);font-weight:400;line-height:.98;letter-spacing:-.045em}
+    .conversation-editorial-transition{display:grid;grid-template-columns:1fr minmax(240px,.7fr);
+      gap:clamp(28px,6vw,84px);align-items:end;margin-top:clamp(62px,7vw,94px);
+      padding-top:20px;border-top:1px solid var(--light-line)}
+    .conversation-editorial-perspectives{max-width:440px;font-family:var(--serif);
+      font-size:clamp(19px,2vw,25px);line-height:1.3}
+    .conversation-editorial-closing{max-width:360px;justify-self:end;color:var(--graphite);
+      font-size:14px;line-height:1.7}
+    .conversation-slideshow{width:100%;overflow:hidden;padding:clamp(36px,5vw,64px) 0;background:var(--ink)}
+    .conversation-track{display:flex;width:max-content;animation:conversationMarquee 64s linear infinite}
+    .conversation-sequence{display:flex;flex:0 0 auto;align-items:stretch;gap:clamp(28px,4vw,64px);
+      padding-right:clamp(28px,4vw,64px)}
+    .academic-slide{width:clamp(860px,82vw,1180px);display:grid;
+      grid-template-columns:minmax(0,1.75fr) minmax(220px,.75fr);
+      align-items:center;gap:clamp(24px,3.5vw,52px)}
+    .academic-slide-visual{min-width:0;margin:0}
+    .academic-slide .conversation-button{width:100%;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.24);
+      border-radius:18px;background:rgba(255,255,255,.08);box-shadow:0 10px 32px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.24)}
+    .academic-slide .conversation-button img{width:100%;height:auto;max-height:68svh;aspect-ratio:auto;
+      object-fit:contain;background:#080808}
+    .academic-slide-copy{max-width:360px}
+    .academic-slide-number{color:rgba(255,255,255,.58);font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+    .academic-slide-copy h3{margin-top:20px;font-family:var(--serif);font-size:clamp(34px,3.7vw,52px);
+      font-weight:400;line-height:.98;letter-spacing:-.04em}
+    .academic-slide-affiliation{margin-top:16px;color:rgba(255,255,255,.72);font-size:13px;line-height:1.65}
+    .academic-slide-theme{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28);
+      color:rgba(255,255,255,.84);font-size:15px;line-height:1.7}
+    .academic-slide-theme-label{display:block;margin-bottom:8px;color:rgba(255,255,255,.55);
+      font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+    .academic-slide-details{margin-top:20px;border-top:1px solid rgba(255,255,255,.24)}
+    .academic-slide-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;
+      width:100%;min-height:44px;padding:12px 16px;border:1px solid rgba(255,255,255,.42);
+      border-radius:999px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.92);
+      font-family:var(--mono);font-size:10px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;
+      cursor:pointer;list-style:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
+      transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
+    .academic-slide-details summary::-webkit-details-marker{display:none}
+    .academic-slide-details summary::after{content:"+";font-size:15px;line-height:1}
+    .academic-slide-details[open] summary::after{content:"-"}
+    .academic-slide-details[open] summary{background:rgba(255,255,255,.17)}
+    .academic-slide-details summary:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.76);
+      color:var(--white);box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+    .academic-slide-details summary:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+    .academic-slide-detail-body{padding:2px 0 8px;color:rgba(255,255,255,.72);font-size:12px;line-height:1.7}
+    .academic-slide-detail-body h4{margin-top:18px;color:rgba(255,255,255,.9);font-family:var(--mono);
+      font-size:9px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+    .academic-slide-detail-body p{margin-top:8px}
+    .academic-slide-question{color:white;font-family:var(--serif);font-size:19px;line-height:1.2}
+    .academic-slide-works{margin:8px 0 0 16px}
+    .academic-slide-sources{display:grid;gap:8px;margin-top:12px}
+    .academic-slide-sources a{width:fit-content;border-bottom:1px solid rgba(255,255,255,.38);color:rgba(255,255,255,.82)}
+    .academic-slide-sources a:hover{color:white;border-color:white}
+    .conversation-synthesis{width:min(960px,calc(100% - 48px));margin:0 auto;padding:clamp(72px,9vw,116px) 0 0;text-align:center}
+    .conversation-synthesis-label{color:rgba(255,255,255,.58);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+    .conversation-synthesis-themes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;
+      margin:22px 0 34px;color:rgba(255,255,255,.72);font-family:var(--mono);font-size:10px;letter-spacing:.08em}
+    .conversation-synthesis h3{max-width:920px;margin:0 auto;font-family:var(--serif);
+      font-size:clamp(34px,5.5vw,68px);font-weight:400;line-height:1;letter-spacing:-.04em}
+    .conversation-synthesis p{max-width:720px;margin:20px auto 0;color:rgba(255,255,255,.72);font-size:14px;line-height:1.8}
+    .conversation-synthesis strong{display:block;margin-top:34px;color:white;font-family:var(--mono);
+      font-size:clamp(10px,1.3vw,14px);font-weight:500;letter-spacing:.1em}
+    @keyframes conversationMarquee{to{transform:translateX(-50%)}}
+    @media(hover:hover) and (pointer:fine){
+      .conversation-exhibition:hover .conversation-track{animation-play-state:paused}
+    }
+    .conversation-exhibition.details-open .conversation-track{animation-play-state:paused}
+    .section{padding:130px 0}
+    .school-question-title{margin-top:28px}
+
+    .section-label{color:var(--muted);font-size:11px}
+    .school-question{background:var(--warm-white);border-top:1px solid var(--light-line);border-bottom:1px solid var(--light-line)}
+    .school-question-grid{display:grid;grid-template-columns:.68fr 1.32fr;gap:90px}
+    .school-question h2{font-family:var(--serif);font-size:clamp(48px,6vw,82px);line-height:.92;letter-spacing:-.045em;font-weight:400;max-width:620px}
+    .school-question h2 em{color:var(--graphite);font-weight:400}
+    .school-intro{max-width:760px;margin:0 0 48px;font-size:18px;line-height:1.72;color:var(--graphite)}
+    .school-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--light-line)}
+    .school-pillar{min-width:0;padding:28px 28px 30px;border-right:1px solid var(--light-line)}
+    .school-pillar:first-child{padding-left:0}
+    .school-pillar:last-child{border-right:0;padding-right:0}
+    .school-pillar span{display:block;font-family:var(--mono);font-size:10px;color:var(--muted);margin-bottom:24px}
+    .school-pillar h3{font-family:var(--serif);font-size:26px;line-height:1.08;font-weight:400;margin-bottom:16px}
+    .school-pillar p{font-size:14px;line-height:1.65;color:var(--graphite)}
+    .school-close{margin-top:34px;font-family:var(--serif);font-size:28px;line-height:1.15;letter-spacing:-.025em}
+    .research{background:var(--warm-white)}
+    .research-head{display:grid;grid-template-columns:1fr 360px;gap:50px;align-items:end;margin-bottom:70px}
+    .research-heading .section-label{margin-bottom:20px}
+    .research-head h2{font-family:var(--serif);font-size:clamp(58px,8vw,110px);line-height:.82;
+      letter-spacing:-.06em;font-weight:400}
+    .research-head h2 em{color:var(--graphite);font-style:italic}
+    .research-head p{line-height:1.7;color:var(--muted)}
+    .research-verification{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);
+      align-items:start;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:28px 0}
+    .research-verification-label{color:var(--muted);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+    .research-verification h3{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:400;line-height:1}
+    .research-verification p{max-width:680px;margin-top:14px;color:var(--graphite);font-size:14px;line-height:1.7}
+    .research-results-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin-top:42px}
+    .research-result-card{grid-column:span 2;min-width:0;border-top:1px solid var(--ink);padding-top:16px}
+    .research-result-card--wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+    .research-result-tag{color:var(--muted);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+    .research-result-card h3{margin-top:12px;font-family:var(--serif);font-size:clamp(25px,3vw,38px);font-weight:400;line-height:1.05}
+    .research-result-card p{margin-top:12px;color:var(--graphite);font-size:13px;line-height:1.7}
+    .research-result-image{padding:10px;background:white;border:1px solid var(--light-line)}
+    .research-result-image img{width:100%;height:auto;object-fit:contain}
+    .research-source-note{margin-top:32px;padding:18px 20px;border-left:2px solid var(--ink);background:rgba(8,8,8,.035);
+      color:var(--graphite);font-size:12px;line-height:1.7}
+    .research-source-note strong{color:var(--ink)}
+    .position{background:var(--ink);color:white}
+    .position-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+    .position-heading .section-label{margin-bottom:24px;color:rgba(255,255,255,.68)}
+    .position h2{font-family:var(--serif);font-size:clamp(60px,8vw,110px);line-height:.84;
+      letter-spacing:-.06em;font-weight:400}
+    .position h2 em{color:var(--grey)}
+    .position-copy{align-self:end}
+    .position-copy p{font-size:20px;line-height:1.65;max-width:500px}
+    .position-words{margin-top:42px;display:flex;flex-wrap:wrap;gap:8px}
+    .position-words span{border:1px solid rgba(255,255,255,.35);padding:10px 14px;font-family:var(--mono);
+      font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    .closing{min-height:620px;background:var(--ink);color:white;display:flex;align-items:center;text-align:center}
+    .closing h2{font-family:var(--serif);font-size:clamp(58px,8vw,112px);line-height:.86;
+      letter-spacing:-.06em;font-weight:400}
+    .closing p{max-width:680px;margin:28px auto 38px;font-size:18px;line-height:1.7}
+    .closing-label{margin-bottom:28px;text-align:center}
+    footer{background:var(--ink);color:white;padding:38px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center}
+    .footer-links{display:flex;gap:20px;font-size:12px;color:rgba(255,255,255,.65)}
+    .modal{position:fixed;z-index:2000;inset:0;background:rgba(8,8,8,.96);display:none;
+      align-items:center;justify-content:center;padding:30px}
+    .modal.open{display:flex}
+    .modal img{max-width:min(1100px,92vw);max-height:82vh;object-fit:contain}
+    .modal-close{position:absolute;right:28px;top:22px;width:48px;height:48px;border:1px solid rgba(255,255,255,.4);
+      background:rgba(255,255,255,.12);color:white;font-size:22px;cursor:pointer}
+    .modal-nav{position:absolute;bottom:24px;left:28px;display:flex;gap:8px}
+    .modal-nav button{width:44px;height:44px;border:1px solid rgba(255,255,255,.38);
+      background:rgba(255,255,255,.12);color:white;cursor:pointer}
+    .modal-meta{position:absolute;bottom:24px;right:28px;max-width:60vw;text-align:right;
+      color:rgba(255,255,255,.82);font-family:var(--mono);font-size:11px;line-height:1.5}
+    .mobile-menu{display:none}
+    .inquiry-panel{position:relative;width:min(680px,100%);max-height:calc(100vh - 60px);overflow-y:auto;
+      padding:clamp(24px,5vw,48px);background:var(--warm-white);color:var(--ink);border:1px solid rgba(255,255,255,.24)}
+    .inquiry-panel .modal-close{color:var(--ink);border-color:rgba(8,8,8,.18);background:rgba(255,255,255,.46)}
+    .inquiry-kicker{margin-bottom:18px;color:var(--muted);font-size:11px}
+    .inquiry-panel h2{max-width:520px;font-family:var(--serif);font-size:clamp(42px,6vw,68px);font-weight:400;line-height:.95;letter-spacing:-.045em}
+    .inquiry-intro{max-width:520px;margin-top:16px;color:var(--graphite);font-size:14px;line-height:1.65}
+    .inquiry-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:26px}
+    .inquiry-field{display:flex;flex-direction:column;gap:7px}
+    .inquiry-field--full{grid-column:1/-1}
+    .inquiry-field label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+    .inquiry-field-hint{color:var(--muted);font-size:11px;line-height:1.5}
+    .inquiry-field input,.inquiry-field select,.inquiry-field textarea{width:100%;min-height:46px;padding:11px 12px;
+      border:1px solid #9A9A9A;border-radius:0;background:white;color:var(--ink);font-size:14px}
+    .inquiry-field textarea{min-height:120px;resize:vertical}
+    .inquiry-field input:focus-visible,.inquiry-field select:focus-visible,.inquiry-field textarea:focus-visible{
+      outline-color:var(--ink);border-color:var(--ink)}
+    .inquiry-submit{grid-column:1/-1;justify-self:start;margin-top:2px;
+      background:rgba(8,8,8,.88);color:white;border-color:rgba(255,255,255,.22)}
+    .inquiry-submit:hover{background:rgba(37,37,37,.94);color:white}
+    .inquiry-confirmation{margin-top:18px;padding:12px 14px;border-left:2px solid var(--ink);background:rgba(8,8,8,.05);
+      color:var(--ink);font-size:13px;line-height:1.6}
+    .inquiry-honeypot{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);
+      white-space:nowrap;border:0}
+    .inquiry-fallback{display:inline-block;margin-top:16px;border-bottom:1px solid currentColor;font-size:13px;font-weight:700}
+    .inquiry-footnote{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
+    .inquiry-footnote a{text-decoration:underline;text-underline-offset:3px}
+    .reveal{opacity:1;transform:none}
+    .js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .js-reveal .reveal.visible{opacity:1;transform:none}
+    .reveal.visible{opacity:1;transform:none}
+    .reveal.visible{opacity:1;transform:none}
+    @media(min-width:901px) and (max-height:950px){
+      .hero{padding:140px 0 38px}
+      .hero h1{margin-top:26px;font-size:clamp(58px,6.8vw,96px)}
+      .hero-bottom{margin-top:34px}
+      .institution-band{margin-top:28px}
+    }
+    @media(min-width:901px) and (max-width:1100px){
+      .hero h1{max-width:720px}
+    }
+    @media(min-width:1101px){
+      .hero h1{max-width:850px}
+    }
+    @media(min-width:901px) and (max-height:820px){
+      .hero{padding:116px 0 30px}
+      .hero h1{margin-top:20px;font-size:clamp(54px,6.1vw,86px)}
+      .hero-bottom{margin-top:24px}
+      .hero-actions{margin-top:18px}
+      .institution-band{margin-top:20px}
+    }
+    @media(max-width:900px){
+      .container{width:min(100% - 32px,1240px)}
+      .institution-band{padding-inline:18px}
+      .institution-sequence{gap:clamp(32px,5vw,48px)}
+      .nav{width:calc(100% - 24px);height:64px;padding:0 10px 0 16px}
+      .nav-links,.nav-cta{display:none}.menu-btn{display:grid;place-items:center}
+      .mobile-menu{display:flex;position:fixed;z-index:1100;inset:0;flex-direction:column;justify-content:center;
+        background:var(--ink);color:white;padding:28px clamp(24px,8vw,72px);transform:translateY(-105%);
+        transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+      .mobile-menu.open{transform:translateY(0)}
+      .mobile-menu-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+      .mobile-menu-close{width:48px;height:48px;border:1px solid rgba(255,255,255,.38);
+        background:rgba(255,255,255,.1);color:white;cursor:pointer}
+      .mobile-menu-links{list-style:none}
+      .mobile-menu-links a{display:block;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.14);
+        font-family:var(--serif);font-size:clamp(30px,8vw,40px);line-height:1.1}
+      .mobile-menu-cta{align-self:flex-start;min-height:52px;margin-top:24px;padding:0 18px;
+        border:1px solid rgba(255,255,255,.68);background:rgba(255,255,255,.16);color:white;
+        font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+      .hero{min-height:100vh;min-height:100svh;height:auto;padding:124px 0 34px}
+      .academic-slide{width:min(860px,calc(100vw - 48px));
+        grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:24px}
+      .conversation-exhibition{padding-bottom:54px}
+      .conversation-exhibition-head{padding-inline:16px}
+      .conversation-editorial-opening{grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:32px}
+      .conversation-editorial-title{font-size:clamp(54px,7vw,72px)}
+      .conversation-editorial-support{font-size:14px}
+      .conversation-editorial-question{grid-template-columns:minmax(50px,.3fr) minmax(0,1.7fr);gap:28px}
+      .conversation-editorial-question h3{font-size:clamp(48px,6vw,64px)}
+      .conversation-editorial-transition{grid-template-columns:1fr minmax(220px,.8fr);gap:28px}
+      .hero h1{font-size:clamp(48px,11.8vw,68px);line-height:.94;letter-spacing:-.045em;max-width:100%;margin-top:56px}
+      .hero-bottom{grid-template-columns:1fr;gap:26px;margin-top:32px}
+      .hero-bottom p{font-size:16px}
+      .snapshot-card{max-width:560px}
+      .research-head,.position-grid{grid-template-columns:1fr}
+      .school-question-grid{grid-template-columns:1fr;gap:36px}
+      .school-pillars{grid-template-columns:1fr}
+      .school-pillar,.school-pillar:first-child,.school-pillar:last-child{padding:24px 0;border-right:0;border-bottom:1px solid var(--light-line)}
+      .school-pillar:last-child{border-bottom:0}
+      .section{padding:88px 0}
+      .research-head h2{font-size:64px}.research-head{gap:24px}
+      .research-verification{grid-template-columns:1fr;gap:12px}
+      .research-results-grid{grid-template-columns:1fr;gap:26px;margin-top:30px}
+      .research-result-card,.research-result-card--wide{grid-column:1;display:block}
+      .research-result-image{margin-top:18px}
+      .position-grid{gap:36px}.position h2{font-size:64px}.position-copy p{font-size:17px}
+      .closing{min-height:560px}.closing h2{font-size:60px}.closing p{font-size:16px}
+      .footer-inner{align-items:flex-start;gap:24px;flex-direction:column}
+    }
+    @media(max-width:520px){
+      .container{width:calc(100% - 32px)}
+      .institution-band{padding-inline:14px}
+      .institution-logo--crest,.institution-logo--rutgers{width:100%;max-width:150px}
+      .institution-logo--crest img,.institution-logo--rutgers img{width:100%}
+      .academic-slide{width:calc(100vw - 32px);grid-template-columns:minmax(0,1fr);gap:18px}
+      .academic-slide-copy{max-width:100%}
+      .academic-slide-copy h3{margin-top:12px;font-size:36px}
+      .academic-slide-theme{margin-top:18px}
+      .academic-slide .conversation-button img{max-height:58svh}
+      .conversation-exhibition-head{padding:72px 16px 40px}
+      .conversation-editorial-opening{grid-template-columns:1fr;gap:26px;margin-top:32px}
+      .conversation-editorial-title{max-width:600px;font-size:clamp(42px,10.5vw,56px);line-height:1}
+      .conversation-editorial-support{max-width:420px;margin:0;padding-left:0;border-left:0;font-size:15px}
+      .conversation-editorial-question{grid-template-columns:1fr;gap:0;margin-top:68px;padding-top:20px}
+      .conversation-editorial-question h3{grid-column:1;font-size:clamp(42px,10vw,54px);line-height:1.02}
+      .conversation-editorial-transition{grid-template-columns:1fr;gap:14px;margin-top:48px;padding-top:16px}
+      .conversation-editorial-perspectives{font-size:21px}
+      .conversation-editorial-closing{justify-self:start;font-size:13px}
+      .conversation-slideshow{padding:30px 0}
+      .nav{top:10px}
+      .hero{padding-top:112px}
+      .hero{background-image:linear-gradient(180deg,rgba(8,8,8,.93) 0%,rgba(8,8,8,.78) 54%,rgba(8,8,8,.42) 100%),
+        url('images/brain-and-ideas-hero.jpg');background-position:center,right 12px top 190px;
+        background-size:100% 100%,min(80vw,280px) auto}
+      .hero h1{font-size:clamp(46px,12vw,56px);max-width:100%}
+      .hero-actions{align-items:flex-start;flex-direction:column;gap:10px}
+      .institution-list strong{font-size:16px}
+      .institution-list span{font-size:11px}
+      .snapshot-card{padding:16px 14px 12px}
+      .modal{padding:16px}
+      .modal-close{right:16px;top:14px}
+      .modal-nav{left:16px;bottom:18px}
+      .modal-meta{right:16px;bottom:18px;max-width:54vw;font-size:11px}
+      .inquiry-panel{max-height:calc(100vh - 32px);padding:62px 20px 24px}
+      .inquiry-panel .modal-close{top:12px;right:12px}
+      .inquiry-form{grid-template-columns:1fr;gap:14px}
+      .inquiry-field--full,.inquiry-submit{grid-column:1}
+      .inquiry-submit{width:100%;justify-content:space-between}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal,.js-reveal .reveal{opacity:1;transform:none;transition:none}
+      .institution-track,.conversation-track{width:100%;animation:none}
+      .institution-sequence{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:16px;padding:14px 0 12px}
+      .institution-sequence[aria-hidden="true"],.conversation-sequence[aria-hidden="true"]{display:none}
+      .conversation-exhibition,.conversation-slideshow{overflow:visible}
+      .conversation-sequence{display:grid;width:min(1240px,calc(100% - 48px));grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:48px;padding:0;margin-inline:auto}
+      .academic-slide{width:auto;grid-template-columns:minmax(0,1fr);gap:18px}
+      .academic-slide .conversation-button img{max-height:60svh}
+      .hero h1 em{animation:none;color:var(--editorial-ivory)}
+      .scholar-portrait img{transition:none}
+      .mobile-menu,.nav{transition:none}
+      .skip-link{transition:none}
+    }
+    @media(prefers-reduced-motion:reduce) and (max-width:900px){
+      .institution-sequence{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .conversation-sequence{width:calc(100% - 32px);grid-template-columns:1fr;gap:36px}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="/" aria-label="Pathfinder home">Path<i>finder</i></a>
+    <ul class="nav-links">
+      <li><a href="#foundation">Foundation</a></li>
+      <li><a href="#schools">Schools</a></li>
+      <li><a href="#conversations">Conversations</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#position">Position</a></li>
+    </ul>
+    <button class="nav-cta" type="button" data-open-inquiry aria-haspopup="dialog">Institutional conversation <span aria-hidden="true">↗</span></button>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">Menu</button>
+  </nav>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile primary navigation" aria-hidden="true" inert>
+    <div class="mobile-menu-header">
+      <a class="brand" href="/" aria-label="Pathfinder home">Path<i>finder</i></a>
+      <button class="mobile-menu-close" type="button" aria-label="Close menu">×</button>
+    </div>
+    <ul class="mobile-menu-links">
+      <li><a href="#foundation">Foundation</a></li>
+      <li><a href="#schools">Schools</a></li>
+      <li><a href="#conversations">Conversations</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#position">Position</a></li>
+    </ul>
+    <button class="mobile-menu-cta" type="button" data-open-inquiry aria-haspopup="dialog">Begin an institutional conversation <span aria-hidden="true">↗</span></button>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+  <header class="hero">
+    <div class="container hero-content reveal">
+      <div class="eyebrow mono">A RESEARCH-INFORMED HUMAN INTELLIGENCE DEVELOPMENT PROGRAMME FOR SCHOOLS</div>
+      <h1>Redefining human intelligence for the age of artificial intelligence.</h1>
+      <div class="hero-bottom">
+        <div class="hero-lead">
+          <p>Developing the capacity to think independently, question deeply and make thoughtful decisions in an increasingly AI-driven world.</p>
+          <div class="hero-actions">
+            <button class="hero-primary" type="button" data-open-inquiry aria-haspopup="dialog">Begin an institutional conversation <span aria-hidden="true">↗</span></button>
+            <a class="hero-secondary" href="#conversations">Explore the intellectual foundation <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="institution-band" role="group" aria-label="Academic affiliations represented through individual scholar conversations">
+        <div class="institution-label mono">Scholar affiliations from individual conversations</div>
+        <div class="institution-list">
+          <div class="institution-track">
+            <div class="institution-sequence" role="list">
+              <div role="listitem">
+                <span class="institution-logo institution-logo--shield" aria-label="Harvard University">
+                  <img src="images/Harvard_shield-Education.png" alt="Harvard University shield" width="44" height="44">
+                </span>
+                <strong>Harvard University</strong><span>Harvard Graduate School of Education</span>
+              </div>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--seal" aria-label="University of California, Irvine">
+                  <img src="images/california.png" alt="University of California, Irvine seal" width="44" height="44">
+                </span>
+                <strong>University of California, Irvine</strong><span>Department of Philosophy</span>
+              </div>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--crest" aria-label="Boston Children's Hospital">
+                  <img src="images/boston.png" alt="Boston Children's Hospital logo" width="150" height="44">
+                </span>
+                <strong>Boston Children’s Hospital</strong><span>Harvard Medical School</span>
+              </div>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--rutgers" aria-label="Rutgers University">
+                  <img src="images/rutgers.png" alt="Rutgers University logo" width="150" height="44">
+                </span>
+                <strong>Rutgers University</strong><span>Graduate School of Education</span>
+              </div>
+            </div>
+            <div class="institution-sequence" role="list" aria-hidden="true" inert>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--shield">
+                  <img src="images/Harvard_shield-Education.png" alt="" width="44" height="44">
+                </span>
+                <strong>Harvard University</strong><span>Harvard Graduate School of Education</span>
+              </div>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--seal">
+                  <img src="images/california.png" alt="" width="44" height="44">
+                </span>
+                <strong>University of California, Irvine</strong><span>Department of Philosophy</span>
+              </div>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--crest">
+                  <img src="images/boston.png" alt="" width="150" height="44">
+                </span>
+                <strong>Boston Children’s Hospital</strong><span>Harvard Medical School</span>
+              </div>
+              <div role="listitem">
+                <span class="institution-logo institution-logo--rutgers">
+                  <img src="images/rutgers.png" alt="" width="150" height="44">
+                </span>
+                <strong>Rutgers University</strong><span>Graduate School of Education</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="institution-note">Individual academic conversations and scholar affiliations only; not institutional endorsements or partnerships.</p>
+      </div>
+    </div>
+  </header>
+
+    <section class="section" id="foundation">
+      <div class="conversation-exhibition" id="conversations" role="group" aria-labelledby="conversationExhibitionLabel">
+        <div class="conversation-exhibition-head">
+          <div class="conversation-editorial-inner">
+            <div class="conversation-editorial-label" id="conversationExhibitionLabel">Academic conversations / The intellectual foundation</div>
+            <div class="conversation-editorial-opening">
+              <h2 class="conversation-editorial-title">An idea, shaped through conversation.</h2>
+              <p class="conversation-editorial-support">Before building a programme around independent thinking, we wanted to understand what independent thinking asks of us.</p>
+            </div>
+            <div class="conversation-editorial-question">
+              <h3>How do we develop independent thinkers in an age when answers are increasingly effortless?</h3>
+            </div>
+            <div class="conversation-editorial-transition">
+              <p class="conversation-editorial-perspectives">Four scholars. Four distinct intellectual perspectives.</p>
+              <p class="conversation-editorial-closing">The conversations that informed the questions Pathfinder continues to explore.</p>
+            </div>
+          </div>
+        </div>
+        <div class="conversation-slideshow">
+          <div class="conversation-track">
+            <div class="conversation-sequence" role="list">
+              <article class="academic-slide" role="listitem">
+                <figure class="academic-slide-visual">
+                  <button class="conversation-button" type="button" data-index="0" aria-label="Enlarge the conversation with Professor Catherine Z. Elgin">
+                    <img src="images/academic-conversation-catherine-elgin.jpg" alt="Zoom conversation with Professor Catherine Z. Elgin" decoding="async">
+                  </button>
+                </figure>
+                <div class="academic-slide-copy">
+                  <span class="academic-slide-number">01 / 04</span>
+                  <h3>Professor Catherine Z. Elgin</h3>
+                  <p class="academic-slide-affiliation">Harvard University</p>
+                  <p class="academic-slide-theme"><span class="academic-slide-theme-label">A conversation on</span>Understanding, epistemology and what it means to use knowledge well.</p>
+                  <details class="academic-slide-details">
+                    <summary>Scholarship and Pathfinder reflection</summary>
+                    <div class="academic-slide-detail-body">
+                      <h4>A question for this chapter</h4>
+                      <p class="academic-slide-question">Is knowing enough, if we do not know how to understand?</p>
+                      <p><strong>Scholarship:</strong> Philosopher of education · Epistemology · Philosophy of art and science. Professor of Education at Harvard Graduate School of Education.</p>
+                      <h4>Published thinking</h4>
+                      <p>Elgin's scholarship asks what understanding contributes beyond knowing facts, and how inquiry can help people make meaningful connections between ideas. That distinction matters in a world where an answer can be retrieved before it has been understood.</p>
+                      <ul class="academic-slide-works">
+                        <li><cite>Epistemic Ecology</cite> (2025)</li>
+                        <li><cite>True Enough</cite> (2017)</li>
+                        <li><cite>From Knowledge to Understanding</cite> (2006)</li>
+                      </ul>
+                      <div class="academic-slide-sources">
+                        <a href="https://catherineelgin.com/Books.html" target="_blank" rel="noopener noreferrer">Author's books and edited volumes ↗</a>
+                        <a href="https://www.gse.harvard.edu/directory/faculty/catherine-elgin" target="_blank" rel="noopener noreferrer">Harvard faculty profile and CV ↗</a>
+                      </div>
+                      <h4>What this made us examine</h4>
+                      <p>A student may receive an explanation, repeat an answer or access an AI-generated solution without necessarily being able to connect ideas, interpret information or use understanding independently.</p>
+                      <h4>Pathfinder's interpretation</h4>
+                      <p><strong>Information is a starting point. Understanding is the work.</strong></p>
+                      <p>Pathfinder places emphasis on interpreting, connecting and working with ideas—not treating the acquisition of answers as the endpoint. This is our reading of relevant scholarship and conversation, not an endorsement or a claim that Professor Elgin designed the programme.</p>
+                    </div>
+                  </details>
+                </div>
+              </article>
+              <article class="academic-slide" role="listitem">
+                <figure class="academic-slide-visual">
+                  <button class="conversation-button" type="button" data-index="1" aria-label="Enlarge the conversation with Professor Duncan Pritchard">
+                    <img src="images/academic-conversation-duncan-pritchard.jpg" alt="Zoom conversation with Professor Duncan Pritchard" decoding="async">
+                  </button>
+                </figure>
+                <div class="academic-slide-copy">
+                  <span class="academic-slide-number">02 / 04</span>
+                  <h3>Professor Duncan Pritchard</h3>
+                  <p class="academic-slide-affiliation">University of California, Irvine</p>
+                  <p class="academic-slide-theme"><span class="academic-slide-theme-label">A conversation on</span>Intellectual character, epistemic virtues and independent thinking.</p>
+                  <details class="academic-slide-details">
+                    <summary>Scholarship and Pathfinder reflection</summary>
+                    <div class="academic-slide-detail-body">
+                      <h4>A question for this chapter</h4>
+                      <p class="academic-slide-question">What makes someone a good thinker, beyond what they know?</p>
+                      <p><strong>Scholarship:</strong> Epistemology · Intellectual virtues · Knowledge and skepticism. Distinguished Professor of Philosophy at the University of California, Irvine.</p>
+                      <h4>Published thinking</h4>
+                      <p>Pritchard's work in epistemology examines the nature and value of knowledge, skepticism, and intellectual virtues. It opens a wider question than whether a student has reached an answer: how do they approach difficulty, uncertainty and the responsibility to think?</p>
+                      <ul class="academic-slide-works">
+                        <li><cite>Epistemic Luck</cite> (2005)</li>
+                        <li><cite>The Nature and Value of Knowledge</cite> (2010)</li>
+                        <li><cite>Epistemic Angst</cite> (2015)</li>
+                        <li><cite>Wittgenstein on Knowledge and Certainty</cite> (2025)</li>
+                      </ul>
+                      <div class="academic-slide-sources">
+                        <a href="https://www.faculty.uci.edu/profile/?facultyId=6341" target="_blank" rel="noopener noreferrer">UC Irvine faculty profile and publications ↗</a>
+                      </div>
+                      <h4>What this made us examine</h4>
+                      <p>Knowledge and reasoning ability are not the whole picture. How a person approaches uncertainty, responds to intellectual difficulty and takes responsibility for their thinking matters too—including when AI can supply an answer.</p>
+                      <h4>Pathfinder's interpretation</h4>
+                      <p><strong>The process of reaching an answer matters.</strong></p>
+                      <p>Pathfinder's educational thinking asks students to examine questions, confront uncertainty, reflect on decisions and take ownership of their reasoning. This is our interpretation; we do not attribute a Pathfinder method or recommendation to Professor Pritchard.</p>
+                    </div>
+                  </details>
+                </div>
+              </article>
+              <article class="academic-slide" role="listitem">
+                <figure class="academic-slide-visual">
+                  <button class="conversation-button" type="button" data-index="2" aria-label="Enlarge the conversation with Dr. Michael Rich">
+                    <img src="images/academic-conversation-michael-rich.jpg" alt="Zoom conversation with Dr. Michael Rich" decoding="async">
+                  </button>
+                </figure>
+                <div class="academic-slide-copy">
+                  <span class="academic-slide-number">03 / 04</span>
+                  <h3>Dr. Michael Rich</h3>
+                  <p class="academic-slide-affiliation">Boston Children’s Hospital<br>Harvard Medical School</p>
+                  <p class="academic-slide-theme"><span class="academic-slide-theme-label">A conversation on</span>Digital media, child development and digital wellbeing.</p>
+                  <details class="academic-slide-details">
+                    <summary>Scholarship and Pathfinder reflection</summary>
+                    <div class="academic-slide-detail-body">
+                      <h4>A question for this chapter</h4>
+                      <p class="academic-slide-question">What happens to developing minds in a world designed to capture their attention?</p>
+                      <p><strong>Scholarship:</strong> Child development · Adolescent health · Digital media and wellness. Founder and Director of the Digital Wellness Lab at Boston Children's Hospital; Associate Professor of Pediatrics at Harvard Medical School.</p>
+                      <h4>Published thinking</h4>
+                      <p>Through the Digital Wellness Lab and his clinical and research work, Rich examines young people's health and development in relation to digital media. His work invites attention to how technology shapes the conditions in which young people focus, learn and engage with the world.</p>
+                      <ul class="academic-slide-works">
+                        <li><cite>The Mediatrician's Guide</cite></li>
+                        <li>Digital Wellness Lab research</li>
+                      </ul>
+                      <div class="academic-slide-sources">
+                        <a href="https://digitalwellnesslab.org/team/michael-rich/" target="_blank" rel="noopener noreferrer">Digital Wellness Lab profile ↗</a>
+                      </div>
+                      <h4>What this made us examine</h4>
+                      <p>Digital environments do not simply deliver information. They influence how young people encounter information, spend attention and engage with the world around them.</p>
+                      <h4>Pathfinder's interpretation</h4>
+                      <p><strong>Make room to pause, reflect and choose.</strong></p>
+                      <p>Pathfinder takes seriously the conditions in which students develop attention and judgement. It seeks opportunities for students to examine and make considered decisions rather than merely react. This is Pathfinder's educational question—not a claim that Dr. Rich endorsed the programme or its outcomes.</p>
+                    </div>
+                  </details>
+                </div>
+              </article>
+              <article class="academic-slide" role="listitem">
+                <figure class="academic-slide-visual">
+                  <button class="conversation-button" type="button" data-index="3" aria-label="Enlarge the conversation with Professor Ravit Golan Duncan">
+                    <img src="images/academic-conversation-ravit-golan-duncan.jpg" alt="Zoom conversation with Professor Ravit Golan Duncan" decoding="async">
+                  </button>
+                </figure>
+                <div class="academic-slide-copy">
+                  <span class="academic-slide-number">04 / 04</span>
+                  <h3>Professor Ravit Golan Duncan</h3>
+                  <p class="academic-slide-affiliation">Rutgers University</p>
+                  <p class="academic-slide-theme"><span class="academic-slide-theme-label">A conversation on</span>Scientific reasoning, modelling, argumentation and student agency.</p>
+                  <details class="academic-slide-details">
+                    <summary>Scholarship and Pathfinder reflection</summary>
+                    <div class="academic-slide-detail-body">
+                      <h4>A question for this chapter</h4>
+                      <p class="academic-slide-question">How do students learn to build, examine and defend their own ideas?</p>
+                      <p><strong>Scholarship:</strong> Learning sciences · Science education · Epistemic reasoning. Professor of Learning Sciences and Science Education at Rutgers University Graduate School of Education.</p>
+                      <h4>Published thinking</h4>
+                      <p>Duncan's research studies learning environments that support meaningful science learning, students' epistemic reasoning, and their agency. Her work on scientific modeling and argumentation asks how students can use evidence to develop and examine explanations.</p>
+                      <ul class="academic-slide-works">
+                        <li>PRACCIS</li>
+                        <li>SEEDS</li>
+                      </ul>
+                      <div class="academic-slide-sources">
+                        <a href="https://gse.rutgers.edu/faculty/ravit-golan-duncan/" target="_blank" rel="noopener noreferrer">Rutgers faculty profile and research ↗</a>
+                      </div>
+                      <h4>What this made us examine</h4>
+                      <p>Learning should not be reduced to receiving conclusions. Students need opportunities to construct explanations, examine evidence, test ideas and reason through questions.</p>
+                      <h4>Pathfinder's interpretation</h4>
+                      <p><strong>Do not only give students answers. Give their reasoning room to grow.</strong></p>
+                      <p>Pathfinder's thinking gives importance to students examining information, connecting evidence, questioning assumptions and taking responsibility for conclusions. This is our interpretation of scholarship and conversation, not a claim of a formal contribution or endorsement.</p>
+                    </div>
+                  </details>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+        <div class="conversation-synthesis">
+          <div class="conversation-synthesis-label">Different disciplines. Shared attention.</div>
+          <div class="conversation-synthesis-themes" aria-label="Four intellectual themes">
+            <span>Understanding</span><span>Intellectual character</span><span>Digital wellbeing</span><span>Scientific reasoning</span>
+          </div>
+          <h3>Different disciplines. Different questions. A shared conviction: the development of a thinking person deserves serious attention.</h3>
+          <p>Pathfinder brings these questions into the educational experience of students—encouraging them to examine, reflect, reason and take ownership of their thinking.</p>
+          <strong>THE FUTURE NEEDS MORE THAN INTELLIGENCE. IT NEEDS THINKERS.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section school-question" id="schools">
+      <div class="container school-question-grid reveal">
+        <div>
+          <div class="section-label mono"> What education develops next</div>
+          <h2 class="school-question-title">The responsibility beyond the <em>answers.</em></h2>
+        </div>
+        <div>
+          <p class="school-intro">Schools have always prepared students for the world ahead. Today, instant access to information is placing new demands on how students evaluate claims, weigh evidence, and make decisions.</p>
+          <div class="school-pillars">
+            <article class="school-pillar">
+              <span>01</span>
+              <h3>Access is no longer the advantage</h3>
+              <p>Students can reach explanations and recommendations almost instantly. Access alone does not guarantee understanding, judgement or the ability to evaluate what they receive.</p>
+            </article>
+            <article class="school-pillar">
+              <span>02</span>
+              <h3>Independent thinking needs deliberate attention</h3>
+              <p>Students need opportunities to question, interpret, examine evidence, reflect and reach considered conclusions.</p>
+            </article>
+            <article class="school-pillar">
+              <span>03</span>
+              <h3>How students judge what they find</h3>
+              <p>Schools can consider not only what students know, but how they make sense of information and exercise independent judgement.</p>
+            </article>
+          </div>
+          <p class="school-close"><strong>Schools teach students what to think about. Equally vital is how they learn to think for themselves.</strong></p>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="section research" id="research">
+      <div class="container">
+        <div class="research-head reveal">
+          <div class="research-heading">
+            <div class="section-label mono"> The research</div>
+            <h2>Tested with students<br><em>in practice.</em></h2>
+          </div>
+          <p>Pre- and post-assessment results from 230 students across multiple schools, presented with the verified project figures.</p>
+        </div>
+        <div class="research-verification reveal">
+          <div class="research-verification-label">Verified project figures</div>
+          <div>
+            <h3>230 students. Every outcome reported.</h3>
+            <p>The figures below summarize pre- and post-assessment data across multiple schools. They include the minimal-change outcome group; full methodology is available on request.</p>
+          </div>
+        </div>
+        <div class="research-results-grid reveal" aria-label="Student research charts">
+          <figure class="research-result-card research-result-card--wide">
+            <figcaption>
+              <span class="research-result-tag">Cohort analysis</span>
+              <h3>Core thinking metrics</h3>
+              <p>Clarity rose from 38.7 to 66.7 (+28.0 points); confidence rose from 46.7 to 63.9 (+17.2 points); and decision pressure fell from 62.2 to 35.9 (-26.3 points).</p>
+            </figcaption>
+            <div class="research-result-image">
+              <img src="images/chart b'.png" alt="Chart comparing clarity, confidence and decision-pressure measures before and after Pathfinder" loading="lazy" decoding="async" width="600" height="400">
+            </div>
+          </figure>
+          <figure class="research-result-card">
+            <div class="research-result-image">
+              <img src="images/chart a.png" alt="Decision type distribution before and after: 45% parent-driven before and 83% self-driven after" loading="lazy" decoding="async" width="600" height="400">
+            </div>
+            <figcaption>
+              <span class="research-result-tag">Decision ownership</span>
+              <h3>Decision type distribution</h3>
+              <p>Parent-driven decisions represented 45% of the pre-programme distribution; self-driven decisions represented 83% of the post-programme distribution. These are different categories at different measurement points.</p>
+            </figcaption>
+          </figure>
+          <figure class="research-result-card">
+            <div class="research-result-image">
+              <img src="images/chart c.png" alt="Confidence-minus-clarity gap by segment: confused +5 to -3, semi-clear +1 to -4, overconfident +31 to -2, pressured +9 to +1" loading="lazy" decoding="async" width="600" height="400">
+            </div>
+            <figcaption>
+              <span class="research-result-tag">Confidence analysis</span>
+              <h3>Confidence-minus-clarity gap by segment</h3>
+              <p>Before to after: confused +5 to -3; semi-clear +1 to -4; overconfident +31 to -2; pressured +9 to +1. Positive values indicate confidence exceeds clarity.</p>
+            </figcaption>
+          </figure>
+          <figure class="research-result-card">
+            <div class="research-result-image">
+              <img src="images/chart d.png" alt="Outcomes among 230 students: 154 high improvement (67%), 50 moderate improvement (22%), and 26 with minimal change (11%)" loading="lazy" decoding="async" width="600" height="400">
+            </div>
+            <figcaption>
+              <span class="research-result-tag">Outcome distribution</span>
+              <h3>Outcome distribution · 230 students</h3>
+              <p>154 students (67%) showed high improvement, 50 (22%) moderate improvement, and 26 (11%) minimal change. High and moderate improvement together account for 89%.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="research-source-note"><strong>Research note:</strong> These figures are the verified Pathfinder project summary, based on descriptive pre- and post-assessment data from 230 students across multiple schools. They do not by themselves establish causation or statistical significance; full methodology is available on request.</p>
+      </div>
+    </section>
+
+    <section class="section position" id="position">
+      <div class="container position-grid reveal">
+        <div class="position-heading">
+          <div class="section-label mono"> The position</div>
+          <h2>Cultivate judgement.<br><em>Not rote answers.</em></h2>
+        </div>
+        <div class="position-copy">
+          <p>Pathfinder is developing an educational perspective around a defining challenge of our time: helping people form understanding, examine assumptions and make decisions they can own.</p>
+          <div class="position-words">
+            <span>Understanding</span><span>Epistemic agency</span><span>Independent thought</span><span>Digital well-being</span><span>Reasoning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="container reveal">
+        <div class="closing-label mono">An open conversation</div>
+        <h2>An important conversation for the future of education.</h2>
+        <p>For school owners and educational leaders who are considering what independent thinking should mean for the next generation.</p>
+        <button class="hero-primary" type="button" data-open-inquiry>Begin an institutional conversation <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="/">Path<i>finder</i></a>
+      <div class="footer-links">
+        <a href="mailto:connect@wepathfinder.com">Email</a>
+        <a href="https://wa.me/917906384989?text=Hi%20Pathfinder" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="/student-login">Student login</a>
+        <a href="/admin-login">Admin login</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="academicModal" role="dialog" aria-modal="true" aria-label="Academic conversation image viewer" aria-hidden="true">
+    <button class="modal-close" type="button" aria-label="Close image viewer">×</button>
+    <img id="modalImage" src="" alt="">
+    <div class="modal-nav" aria-label="Conversation navigation">
+      <button type="button" id="modalPrev" aria-label="Previous conversation">←</button>
+      <button type="button" id="modalNext" aria-label="Next conversation">→</button>
+    </div>
+    <div class="modal-meta" id="modalMeta"></div>
+  </div>
+
+  <div class="modal inquiry-modal" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle" aria-describedby="inquiryIntro" aria-hidden="true">
+    <section class="inquiry-panel">
+      <button class="modal-close" type="button" aria-label="Close inquiry form">×</button>
+      <div class="inquiry-kicker mono">Pathfinder / Start a conversation</div>
+      <h2 id="inquiryTitle">Tell us what you’re thinking about.</h2>
+      <p class="inquiry-intro" id="inquiryIntro">Share a brief note about your school, institution, or area of inquiry, and we will respond directly.</p>
+      <form class="inquiry-form" id="inquiryForm">
+        <div class="inquiry-honeypot" aria-hidden="true">
+          <label for="inquiryWebsite">Leave this field empty</label>
+          <input id="inquiryWebsite" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="inquiry-field">
+          <label for="inquiryName">Name</label>
+          <input id="inquiryName" name="name" autocomplete="name" required>
+        </div>
+        <div class="inquiry-field">
+          <label for="inquiryContact">Email or phone</label>
+          <input id="inquiryContact" name="contact" type="text" required aria-describedby="contactHint">
+          <span id="contactHint" class="inquiry-field-hint">Use an email address or a phone number where we can reach you.</span>
+        </div>
+        <div class="inquiry-field inquiry-field--full">
+          <label for="inquiryRole">Your role</label>
+          <select id="inquiryRole" name="role" required>
+            <option value="">Select one</option>
+            <option>School leadership / Principal</option>
+            <option>Educator / Faculty</option>
+            <option>Academic / Researcher</option>
+            <option>Institutional partner</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="inquiry-field inquiry-field--full">
+          <label for="inquiryMessage">Message</label>
+          <textarea id="inquiryMessage" name="message" required minlength="10" placeholder="Tell us a little about your context or what you would like to explore..."></textarea>
+        </div>
+        <button class="hero-primary inquiry-submit" type="submit">Send inquiry <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="inquiry-confirmation" id="inquiryConfirmation" role="status" aria-live="polite" hidden></div>
+      <a class="inquiry-fallback" id="inquiryFallback" href="mailto:connect@wepathfinder.com">Email Pathfinder directly</a>
+      <p class="inquiry-footnote">We use these details only to respond to your inquiry. Prefer WhatsApp? <a href="https://wa.me/917906384989?text=Hi%20Pathfinder" target="_blank" rel="noopener noreferrer">Message Pathfinder</a>.</p>
+    </section>
+  </div>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {threshold:.12});
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add('visible'));
+    }
+    window.setTimeout(() => {
+      revealElements.forEach(element => element.classList.add('visible'));
+    }, 1200);
+    window.addEventListener('hashchange', () => {
+      revealElements.forEach(element => element.classList.add('visible'));
+    });
+
+    const menuButton = document.querySelector('.menu-btn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuCloseButton = mobileMenu.querySelector('.mobile-menu-close');
+    const mainContent = document.getElementById('main-content');
+    const siteNav = document.querySelector('.nav');
+    const siteFooter = document.querySelector('footer');
+    const navThemeSections = document.querySelectorAll('main > header, main > section, footer');
+    let navThemeFrame = 0;
+
+    function updateNavTheme() {
+      const navCenter = siteNav.getBoundingClientRect().top + siteNav.offsetHeight / 2;
+      let activeSection = null;
+      navThemeSections.forEach(section => {
+        const bounds = section.getBoundingClientRect();
+        if (bounds.top <= navCenter && bounds.bottom > navCenter) activeSection = section;
+      });
+
+      let background = activeSection;
+      let luminance = 1;
+      while (background && background !== document.documentElement) {
+        const match = window.getComputedStyle(background).backgroundColor.match(/rgba?\(([^)]+)\)/);
+        if (match) {
+          const channels = match[1].split(',').map(Number);
+          if (channels.length < 4 || channels[3] > 0.05) {
+            const [red, green, blue] = channels.map(channel => {
+              const normalized = channel / 255;
+              return normalized <= 0.04045 ? normalized / 12.92 : Math.pow((normalized + 0.055) / 1.055, 2.4);
+            });
+            luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+            break;
+          }
+        }
+        background = background.parentElement;
+      }
+
+      siteNav.classList.toggle('nav--dark', luminance < 0.45);
+    }
+
+    function scheduleNavThemeUpdate() {
+      if (navThemeFrame) return;
+      navThemeFrame = window.requestAnimationFrame(() => {
+        navThemeFrame = 0;
+        updateNavTheme();
+      });
+    }
+
+    updateNavTheme();
+    window.addEventListener('scroll', scheduleNavThemeUpdate, {passive:true});
+    window.addEventListener('resize', scheduleNavThemeUpdate);
+    const menuFocusable = () => Array.from(mobileMenu.querySelectorAll('a,button'))
+      .filter(element => !element.disabled && element.getClientRects().length);
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('open');
+      mobileMenu.inert = false;
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      mainContent.inert = true;
+      siteFooter.inert = true;
+      siteNav.inert = true;
+      menuButton.setAttribute('aria-expanded', 'true');
+      menuButton.setAttribute('aria-label', 'Close menu');
+      menuButton.textContent = 'Close';
+      menuFocusable()[0].focus();
+    }
+
+    function closeMobileMenu(restoreFocus) {
+      mobileMenu.classList.remove('open');
+      mobileMenu.inert = true;
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      mainContent.inert = false;
+      siteFooter.inert = false;
+      siteNav.inert = false;
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Open menu');
+      menuButton.textContent = 'Menu';
+      if (restoreFocus) menuButton.focus();
+    }
+
+    menuButton.addEventListener('click', () => {
+      if (mobileMenu.classList.contains('open')) closeMobileMenu(true);
+      else openMobileMenu();
+    });
+    menuCloseButton.addEventListener('click', () => closeMobileMenu(true));
+    mobileMenu.querySelectorAll('.mobile-menu-links a').forEach(link => {
+      link.addEventListener('click', () => closeMobileMenu(true));
+    });
+
+    const conversationExhibition = document.querySelector('.conversation-exhibition');
+    const conversationTrack = document.querySelector('.conversation-track');
+    const conversationSequence = document.querySelector('.conversation-sequence');
+    if (conversationExhibition && conversationTrack && conversationSequence) {
+      const loopSequence = conversationSequence.cloneNode(true);
+      loopSequence.setAttribute('aria-hidden', 'true');
+      loopSequence.setAttribute('inert', '');
+      loopSequence.querySelectorAll('details').forEach(detail => { detail.open = false; });
+      conversationTrack.appendChild(loopSequence);
+
+      const slideDetails = conversationSequence.querySelectorAll('.academic-slide-details');
+      const updateDetailsPause = () => {
+        const hasOpenDetails = Array.from(slideDetails).some(detail => detail.open);
+        conversationExhibition.classList.toggle('details-open', hasOpenDetails);
+      };
+      slideDetails.forEach(detail => detail.addEventListener('toggle', updateDetailsPause));
+    }
+
+    const academics = [
+      {name:'Professor Catherine Z. Elgin',theme:'Understanding',src:'/images/academic-conversation-catherine-elgin.jpg'},
+      {name:'Professor Duncan Pritchard',theme:'Intellectual character',src:'/images/academic-conversation-duncan-pritchard.jpg'},
+      {name:'Dr. Michael Rich, MD, MPH',theme:'Digital wellbeing',src:'/images/academic-conversation-michael-rich.jpg'},
+      {name:'Professor Ravit Golan Duncan',theme:'Scientific reasoning',src:'/images/academic-conversation-ravit-golan-duncan.jpg'}
+    ];
+    const academicModal = document.getElementById('academicModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalMeta = document.getElementById('modalMeta');
+    let academicReturnFocus = null;
+    let currentAcademic = 0;
+
+    function openAcademic(index) {
+      if (!academicModal.classList.contains('open')) academicReturnFocus = document.activeElement;
+      currentAcademic = (index + academics.length) % academics.length;
+      const academic = academics[currentAcademic];
+      modalImage.src = academic.src;
+      modalImage.alt = 'Zoom meeting screenshot showing ' + academic.name + ' in conversation with Pathfinder';
+      modalMeta.textContent = academic.name + ' / ' + academic.theme;
+      academicModal.classList.add('open');
+      academicModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      academicModal.querySelector('.modal-close').focus();
+    }
+
+    function closeAcademic() {
+      academicModal.classList.remove('open');
+      academicModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      modalImage.src = '';
+      if (academicReturnFocus && !academicReturnFocus.inert) academicReturnFocus.focus();
+      academicReturnFocus = null;
+    }
+
+    document.querySelectorAll('.conversation-sequence:not([aria-hidden="true"]) .conversation-button').forEach(button => {
+      button.addEventListener('click', () => openAcademic(Number(button.dataset.index)));
+    });
+    academicModal.querySelector('.modal-close').addEventListener('click', closeAcademic);
+    academicModal.addEventListener('click', event => {
+      if (event.target === academicModal) closeAcademic();
+    });
+    document.getElementById('modalPrev').addEventListener('click', () => openAcademic(currentAcademic - 1));
+    document.getElementById('modalNext').addEventListener('click', () => openAcademic(currentAcademic + 1));
+
+    const inquiryModal = document.getElementById('inquiryModal');
+    const inquiryForm = document.getElementById('inquiryForm');
+    const inquiryContact = document.getElementById('inquiryContact');
+    const inquiryName = document.getElementById('inquiryName');
+    const inquiryMessage = document.getElementById('inquiryMessage');
+    const inquiryConfirmation = document.getElementById('inquiryConfirmation');
+    const inquiryFallback = document.getElementById('inquiryFallback');
+    let inquiryReturnFocus = null;
+
+    function openInquiry(trigger) {
+      inquiryReturnFocus = trigger;
+      inquiryModal.classList.add('open');
+      inquiryModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      inquiryName.focus();
+    }
+
+    function closeInquiry() {
+      inquiryModal.classList.remove('open');
+      inquiryModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (inquiryReturnFocus && !inquiryReturnFocus.inert) inquiryReturnFocus.focus();
+      inquiryReturnFocus = null;
+    }
+
+    document.querySelectorAll('[data-open-inquiry]').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const returnTarget = mobileMenu.contains(trigger) ? menuButton : trigger;
+        if (mobileMenu.classList.contains('open')) closeMobileMenu(false);
+        openInquiry(returnTarget);
+      });
+    });
+    inquiryModal.querySelector('.modal-close').addEventListener('click', closeInquiry);
+    inquiryModal.addEventListener('click', event => {
+      if (event.target === inquiryModal) closeInquiry();
+    });
+
+    inquiryContact.addEventListener('input', () => {
+      const value = inquiryContact.value.trim();
+      const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const validPhone = value.replace(/\D/g, '').length >= 8;
+      inquiryContact.setCustomValidity(!value || (value.includes('@') ? validEmail : validPhone)
+        ? ''
+        : 'Enter a valid email address or a phone number with at least 8 digits.');
+    });
+
+    inquiryForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      inquiryName.setCustomValidity(inquiryName.value.trim() ? '' : 'Enter your name.');
+      inquiryMessage.setCustomValidity(inquiryMessage.value.trim().length >= 10
+        ? ''
+        : 'Please enter a message of at least 10 characters.');
+      if (!inquiryForm.reportValidity()) return;
+
+      const submitButton = inquiryForm.querySelector('[type="submit"]');
+      const originalLabel = submitButton.innerHTML;
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      inquiryConfirmation.hidden = true;
+
+      try {
+        const tokenResponse = await fetch('/api/auth/csrf-token', { credentials: 'same-origin', cache: 'no-store' });
+        const tokenData = await tokenResponse.json();
+        if (!tokenResponse.ok || !tokenData.csrfToken) {
+          throw new Error('The secure form could not be initialized. Please refresh and try again.');
+        }
+
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-Token': tokenData.csrfToken
+          },
+          body: JSON.stringify(Object.fromEntries(new FormData(inquiryForm).entries()))
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Your inquiry could not be sent. Please try again.');
+
+        inquiryForm.reset();
+        inquiryConfirmation.textContent = result.message;
+      } catch (error) {
+        inquiryConfirmation.textContent = error.message || 'Your inquiry could not be sent. Please try again.';
+      } finally {
+        inquiryConfirmation.hidden = false;
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalLabel;
+      }
+    });
+
+    function trapFocus(event, container) {
+      if (event.key !== 'Tab') return;
+      const elements = Array.from(container.querySelectorAll('a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])'))
+        .filter(element => !element.disabled && element.getClientRects().length);
+      if (!elements.length) return;
+      const first = elements[0];
+      const last = elements[elements.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener('keydown', event => {
+      if (mobileMenu.classList.contains('open')) {
+        if (event.key === 'Escape') closeMobileMenu(true);
+        else trapFocus(event, mobileMenu);
+        return;
+      }
+      if (inquiryModal.classList.contains('open')) {
+        if (event.key === 'Escape') closeInquiry();
+        else trapFocus(event, inquiryModal);
+        return;
+      }
+      if (!academicModal.classList.contains('open')) return;
+      if (event.key === 'Escape') closeAcademic();
+      else if (event.key === 'ArrowLeft') openAcademic(currentAcademic - 1);
+      else if (event.key === 'ArrowRight') openAcademic(currentAcademic + 1);
+      else trapFocus(event, academicModal);
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900 && mobileMenu.classList.contains('open')) {
+        closeMobileMenu(false);
+        document.querySelector('.nav-links a').focus();
+      }
+    });
+  </script>
+</body>
+</html>
