@@ -72,7 +72,7 @@
     .nav.nav--dark .menu-btn{border-color:rgba(255,255,255,.38);background:transparent;color:white}
     .hero{min-height:100vh;min-height:100svh;height:auto;background-color:var(--ink);
       background-image:linear-gradient(90deg,rgba(8,8,8,.98) 0%,rgba(8,8,8,.94) 45%,rgba(8,8,8,.6) 72%,rgba(8,8,8,.25) 100%),
-        url('images/brain-and-ideas-hero.jpg');
+        url('/images/brain-and-ideas-hero.jpg');
       background-repeat:no-repeat;background-position:center,right clamp(16px,5vw,72px) center;
       background-size:100% 100%,auto 82%;color:white;position:relative;overflow:hidden;
       display:flex;align-items:flex-end;padding:156px 0 52px}
@@ -217,6 +217,63 @@
     .conversation-track.is-click-paused{animation-play-state:paused}
     .section{padding:130px 0}
     .school-question-title{margin-top:28px}
+
+    .estonia-correspondence{
+      position:relative;left:50%;width:100vw;margin:0;overflow:hidden;
+      transform:translateX(-50%);background:var(--editorial-ivory);color:var(--ink);
+      border-top:1px solid rgba(8,8,8,.12);border-bottom:1px solid rgba(8,8,8,.12);
+    }
+    .estonia-correspondence-inner{width:min(1120px,calc(100% - 64px));margin:0 auto;padding:clamp(72px,7vw,112px) 0}
+    .estonia-correspondence-layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);
+      column-gap:clamp(56px,8vw,112px);align-items:center}
+    .estonia-correspondence-editorial{max-width:560px}
+    .estonia-correspondence-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:30px;
+      color:var(--muted);font-family:var(--mono);font-size:10px;line-height:1.4;
+      letter-spacing:.1em;text-transform:uppercase}
+    .estonia-correspondence-eyebrow:before{width:30px;height:1px;background:currentColor;content:""}
+    .estonia-correspondence-flag{width:28px;height:17px;margin-left:4px;display:grid;grid-template-rows:repeat(3,1fr);
+      flex:0 0 auto;overflow:hidden;border:1px solid rgba(8,8,8,.12);background:#fff}
+    .estonia-correspondence-flag span:nth-child(1){background:#0072ce}
+    .estonia-correspondence-flag span:nth-child(2){background:#111}
+    .estonia-correspondence-flag span:nth-child(3){background:#fff}
+    .estonia-correspondence-heading{max-width:540px;font-family:var(--serif);
+      font-size:clamp(48px,5.1vw,68px);font-weight:400;line-height:.99;letter-spacing:-.048em}
+    .estonia-correspondence-body-copy{max-width:520px;margin-top:28px}
+    .estonia-correspondence-body-copy p{color:var(--graphite);font-size:16px;line-height:1.76}
+    .estonia-correspondence-closing{max-width:480px;margin-top:34px;padding-top:20px;
+      border-top:1px solid rgba(8,8,8,.18);font-family:var(--serif);
+      font-size:clamp(24px,2.3vw,31px);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+    .estonia-correspondence-closing strong{font-weight:400}
+    .estonia-correspondence-preview{justify-self:end;width:min(100%,360px);margin:0}
+    .estonia-correspondence-document-link{display:block;padding:9px;border:1px solid rgba(8,8,8,.16);
+      background:rgba(255,255,255,.38);text-decoration:none;transition:
+      transform .7s cubic-bezier(.2,.7,.2,1),border-color .7s ease,box-shadow .7s ease}
+    .estonia-correspondence-document-link img{width:100%;height:auto;max-height:520px;object-fit:contain}
+    .estonia-correspondence-document-link:hover{transform:translateY(-3px);border-color:rgba(8,8,8,.38);
+      box-shadow:0 14px 32px rgba(8,8,8,.08)}
+    .estonia-correspondence-document-link:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+    .estonia-correspondence-caption{margin:14px 0 0;padding:0 2px;color:var(--graphite);
+      font-size:12px;line-height:1.55}
+    .estonia-correspondence-caption span{display:block;color:var(--muted);font-size:11px}
+    .estonia-correspondence-action{display:inline-flex;align-items:center;gap:12px;margin-top:18px;
+      min-height:44px;color:var(--ink);font-family:var(--mono);font-size:10px;font-weight:500;
+      line-height:1.4;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+      border-bottom:1px solid rgba(8,8,8,.55);transition:border-color .35s ease,color .35s ease}
+    .estonia-correspondence-action span:last-child{font-family:var(--sans);font-size:15px;
+      transition:transform .35s ease}
+    .estonia-correspondence-action:hover{border-color:var(--ink)}
+    .estonia-correspondence-action:hover span:last-child{transform:translate(2px,-2px)}
+    .estonia-correspondence-action:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+    .estonia-correspondence-accuracy{max-width:360px;margin:16px 0 0;color:var(--muted);
+      font-size:10px;line-height:1.6}
+    .estonia-correspondence-reveal{opacity:1;transform:none;
+      transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+    .estonia-correspondence-pending .estonia-correspondence-reveal{opacity:0;transform:translateY(10px)}
+    .estonia-correspondence-visible .estonia-correspondence-reveal--identifier{transition-delay:.06s}
+    .estonia-correspondence-visible .estonia-correspondence-reveal--heading{transition-delay:.18s}
+    .estonia-correspondence-visible .estonia-correspondence-reveal--body{transition-delay:.32s}
+    .estonia-correspondence-visible .estonia-correspondence-reveal--closing{transition-delay:.43s}
+    .estonia-correspondence-visible .estonia-correspondence-reveal--document{transition-delay:.56s}
 
     .section-label{color:var(--muted);font-size:11px}
     .school-question{background:var(--warm-white);border-top:1px solid var(--light-line);border-bottom:1px solid var(--light-line)}
@@ -384,6 +441,11 @@
       .position-grid{gap:36px}.position h2{font-size:64px}.position-copy p{font-size:17px}
       .closing{min-height:560px}.closing h2{font-size:60px}.closing p{font-size:16px}
       .footer-inner{align-items:flex-start;gap:24px;flex-direction:column}
+      .estonia-correspondence-inner{width:min(100% - 48px,1120px);padding:76px 0}
+      .estonia-correspondence-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:clamp(32px,5vw,56px)}
+      .estonia-correspondence-heading{font-size:clamp(44px,6vw,58px)}
+      .estonia-correspondence-preview{width:min(100%,320px)}
+      .estonia-correspondence-document-link img{max-height:470px}
     }
     @media(max-width:520px){
       .container{width:calc(100% - 32px)}
@@ -404,11 +466,20 @@
       .conversation-editorial-transition{grid-template-columns:1fr;gap:14px;margin-top:48px;padding-top:16px}
       .conversation-editorial-perspectives{font-size:21px}
       .conversation-editorial-closing{justify-self:start;font-size:13px}
+      .estonia-correspondence-inner{width:calc(100% - 32px);padding:64px 0 68px}
+      .estonia-correspondence-layout{grid-template-columns:1fr;row-gap:42px}
+      .estonia-correspondence-eyebrow{margin-bottom:24px}
+      .estonia-correspondence-heading{max-width:520px;font-size:clamp(40px,11vw,54px);line-height:1}
+      .estonia-correspondence-body-copy{margin-top:24px}
+      .estonia-correspondence-body-copy p{font-size:15px}
+      .estonia-correspondence-closing{margin-top:32px;font-size:26px}
+      .estonia-correspondence-preview{justify-self:start;width:min(100%,340px)}
+      .estonia-correspondence-document-link img{max-height:none}
       .conversation-slideshow{padding:30px 0}
       .nav{top:10px}
       .hero{padding-top:112px}
       .hero{background-image:linear-gradient(180deg,rgba(8,8,8,.93) 0%,rgba(8,8,8,.78) 54%,rgba(8,8,8,.42) 100%),
-        url('images/brain-and-ideas-hero.jpg');background-position:center,right 12px top 190px;
+        url('/images/brain-and-ideas-hero.jpg');background-position:center,right 12px top 190px;
         background-size:100% 100%,min(80vw,280px) auto}
       .hero h1{font-size:clamp(46px,12vw,56px);max-width:100%}
       .hero-actions{align-items:flex-start;flex-direction:column;gap:10px}
@@ -425,9 +496,17 @@
       .inquiry-field--full,.inquiry-submit{grid-column:1}
       .inquiry-submit{width:100%;justify-content:space-between}
     }
+    @media(max-width:680px){
+      .estonia-correspondence-inner{width:calc(100% - 40px);padding:68px 0}
+      .estonia-correspondence-layout{grid-template-columns:1fr;row-gap:42px}
+      .estonia-correspondence-editorial{max-width:560px}
+      .estonia-correspondence-preview{justify-self:start;width:min(100%,360px)}
+      .estonia-correspondence-document-link img{max-height:none}
+    }
     @media(prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}
       .reveal,.js-reveal .reveal{opacity:1;transform:none;transition:none}
+      .estonia-correspondence .estonia-correspondence-reveal{opacity:1;transform:none;transition:none}
       .institution-track,.conversation-track{width:100%;animation:none}
       .institution-sequence{display:grid;width:100%;grid-template-columns:repeat(4,minmax(0,1fr));
         gap:16px;padding:14px 0 12px}
@@ -498,25 +577,25 @@
             <div class="institution-sequence" role="list">
               <div role="listitem">
                 <span class="institution-logo institution-logo--shield" aria-label="Harvard University">
-                  <img src="images/Harvard_shield-Education.png" alt="Harvard University shield" width="44" height="44">
+                  <img src="/images/Harvard_shield-Education.png" alt="Harvard University shield" width="44" height="44">
                 </span>
                 <strong>Harvard University</strong><span>Harvard Graduate School of Education</span>
               </div>
               <div role="listitem">
                 <span class="institution-logo institution-logo--seal" aria-label="University of California, Irvine">
-                  <img src="images/california.png" alt="University of California, Irvine seal" width="44" height="44">
+                  <img src="/images/california.png" alt="University of California, Irvine seal" width="44" height="44">
                 </span>
                 <strong>University of California, Irvine</strong><span>Department of Philosophy</span>
               </div>
               <div role="listitem">
                 <span class="institution-logo institution-logo--crest" aria-label="Boston Children's Hospital">
-                  <img src="images/boston.png" alt="Boston Children's Hospital logo" width="150" height="44">
+                  <img src="/images/boston.png" alt="Boston Children's Hospital logo" width="150" height="44">
                 </span>
                 <strong>Boston Children’s Hospital</strong><span>Harvard Medical School</span>
               </div>
               <div role="listitem">
                 <span class="institution-logo institution-logo--rutgers" aria-label="Rutgers University">
-                  <img src="images/rutgers.png" alt="Rutgers University logo" width="150" height="44">
+                  <img src="/images/rutgers.png" alt="Rutgers University logo" width="150" height="44">
                 </span>
                 <strong>Rutgers University</strong><span>Graduate School of Education</span>
               </div>
@@ -524,25 +603,25 @@
             <div class="institution-sequence" role="list" aria-hidden="true" inert>
               <div role="listitem">
                 <span class="institution-logo institution-logo--shield">
-                  <img src="images/Harvard_shield-Education.png" alt="" width="44" height="44">
+                  <img src="/images/Harvard_shield-Education.png" alt="" width="44" height="44">
                 </span>
                 <strong>Harvard University</strong><span>Harvard Graduate School of Education</span>
               </div>
               <div role="listitem">
                 <span class="institution-logo institution-logo--seal">
-                  <img src="images/california.png" alt="" width="44" height="44">
+                  <img src="/images/california.png" alt="" width="44" height="44">
                 </span>
                 <strong>University of California, Irvine</strong><span>Department of Philosophy</span>
               </div>
               <div role="listitem">
                 <span class="institution-logo institution-logo--crest">
-                  <img src="images/boston.png" alt="" width="150" height="44">
+                  <img src="/images/boston.png" alt="" width="150" height="44">
                 </span>
                 <strong>Boston Children’s Hospital</strong><span>Harvard Medical School</span>
               </div>
               <div role="listitem">
                 <span class="institution-logo institution-logo--rutgers">
-                  <img src="images/rutgers.png" alt="" width="150" height="44">
+                  <img src="/images/rutgers.png" alt="" width="150" height="44">
                 </span>
                 <strong>Rutgers University</strong><span>Graduate School of Education</span>
               </div>
@@ -578,7 +657,7 @@
               <article class="academic-slide" role="listitem">
                 <figure class="academic-slide-visual">
                   <button class="conversation-button" type="button" data-index="0" aria-label="Enlarge the conversation with Professor Catherine Z. Elgin">
-                    <img src="images/academic-conversation-catherine-elgin.jpg" alt="Zoom conversation with Professor Catherine Z. Elgin" decoding="async">
+                    <img src="/images/academic-conversation-catherine-elgin.jpg" alt="Zoom conversation with Professor Catherine Z. Elgin" decoding="async">
                   </button>
                 </figure>
                 <div class="academic-slide-copy">
@@ -615,7 +694,7 @@
               <article class="academic-slide" role="listitem">
                 <figure class="academic-slide-visual">
                   <button class="conversation-button" type="button" data-index="1" aria-label="Enlarge the conversation with Professor Duncan Pritchard">
-                    <img src="images/academic-conversation-duncan-pritchard.jpg" alt="Zoom conversation with Professor Duncan Pritchard" decoding="async">
+                    <img src="/images/academic-conversation-duncan-pritchard.jpg" alt="Zoom conversation with Professor Duncan Pritchard" decoding="async">
                   </button>
                 </figure>
                 <div class="academic-slide-copy">
@@ -652,7 +731,7 @@
               <article class="academic-slide" role="listitem">
                 <figure class="academic-slide-visual">
                   <button class="conversation-button" type="button" data-index="2" aria-label="Enlarge the conversation with Dr. Michael Rich">
-                    <img src="images/academic-conversation-michael-rich.jpg" alt="Zoom conversation with Dr. Michael Rich" decoding="async">
+                    <img src="/images/academic-conversation-michael-rich.jpg" alt="Zoom conversation with Dr. Michael Rich" decoding="async">
                   </button>
                 </figure>
                 <div class="academic-slide-copy">
@@ -687,7 +766,7 @@
               <article class="academic-slide" role="listitem">
                 <figure class="academic-slide-visual">
                   <button class="conversation-button" type="button" data-index="3" aria-label="Enlarge the conversation with Professor Ravit Golan Duncan">
-                    <img src="images/academic-conversation-ravit-golan-duncan.jpg" alt="Zoom conversation with Professor Ravit Golan Duncan" decoding="async">
+                    <img src="/images/academic-conversation-ravit-golan-duncan.jpg" alt="Zoom conversation with Professor Ravit Golan Duncan" decoding="async">
                   </button>
                 </figure>
                 <div class="academic-slide-copy">
@@ -731,6 +810,48 @@
           <h3>Different disciplines. Different questions. A shared conviction: the development of a thinking person deserves serious attention.</h3>
           <p>Pathfinder brings these questions into the educational experience of students—encouraging them to examine, reflect, reason and take ownership of their thinking.</p>
           <strong>THE FUTURE NEEDS MORE THAN INTELLIGENCE. IT NEEDS THINKERS.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="estonia-correspondence" id="estonia-correspondence" aria-labelledby="estoniaCorrespondenceTitle">
+      <div class="estonia-correspondence-inner">
+        <div class="estonia-correspondence-layout">
+          <div class="estonia-correspondence-editorial">
+            <div class="estonia-correspondence-eyebrow estonia-correspondence-reveal estonia-correspondence-reveal--identifier">
+              A QUESTION BEYOND BORDERS
+              <span class="estonia-correspondence-flag" role="img" aria-label="Flag of Estonia">
+                <span></span><span></span><span></span>
+              </span>
+            </div>
+            <h2 class="estonia-correspondence-heading estonia-correspondence-reveal estonia-correspondence-reveal--heading" id="estoniaCorrespondenceTitle">What should education preserve in the age of AI?</h2>
+            <div class="estonia-correspondence-body-copy estonia-correspondence-reveal estonia-correspondence-reveal--body">
+              <p>Pathfinder raised a concern about independent thinking in AI-era education with Estonia’s Ministry of Education and Research. In its written response, the Ministry emphasised the importance of students’ own reasoning, questioning, discussion and critical evaluation of AI-generated information.</p>
+            </div>
+            <p class="estonia-correspondence-closing estonia-correspondence-reveal estonia-correspondence-reveal--closing">Technology will keep changing. The need to think independently will not.</p>
+          </div>
+
+          <figure class="estonia-correspondence-preview estonia-correspondence-reveal estonia-correspondence-reveal--document">
+            <a class="estonia-correspondence-document-link"
+               href="/images/An%20answer%20about%20protecting%20independent%20thinking%20in%20AI-era%20education.pdf"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Open the original Estonia Ministry correspondence PDF">
+              <img src="/images/Screenshot%202026-12-14%20192929.png"
+                   alt="Photograph of the original written response from Estonia’s Ministry of Education and Research"
+                   width="551" height="787">
+            </a>
+            <figcaption class="estonia-correspondence-caption">
+              Ministry of Education and Research · Republic of Estonia
+              <span>Official written response · 10 November 2026</span>
+            </figcaption>
+            <a class="estonia-correspondence-action"
+               href="/images/An%20answer%20about%20protecting%20independent%20thinking%20in%20AI-era%20education.pdf"
+               target="_blank" rel="noopener noreferrer">
+              <span>READ THE ORIGINAL LETTER</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p class="estonia-correspondence-accuracy">Written correspondence in response to Pathfinder’s inquiry. It does not constitute an endorsement or institutional partnership.</p>
+          </figure>
         </div>
       </div>
     </section>
@@ -791,12 +912,12 @@
               <p>Clarity rose from 38.7 to 66.7 (+28.0 points); confidence rose from 46.7 to 63.9 (+17.2 points); and decision pressure fell from 62.2 to 35.9 (-26.3 points).</p>
             </figcaption>
             <div class="research-result-image">
-              <img src="images/chart b'.png" alt="Chart comparing clarity, confidence and decision-pressure measures before and after Pathfinder" loading="lazy" decoding="async" width="600" height="400">
+              <img src="/images/chart b'.png" alt="Chart comparing clarity, confidence and decision-pressure measures before and after Pathfinder" loading="lazy" decoding="async" width="600" height="400">
             </div>
           </figure>
           <figure class="research-result-card">
             <div class="research-result-image">
-              <img src="images/chart a.png" alt="Decision type distribution before and after: 45% parent-driven before and 83% self-driven after" loading="lazy" decoding="async" width="600" height="400">
+              <img src="/images/chart a.png" alt="Decision type distribution before and after: 45% parent-driven before and 83% self-driven after" loading="lazy" decoding="async" width="600" height="400">
             </div>
             <figcaption>
               <span class="research-result-tag">Decision ownership</span>
@@ -806,7 +927,7 @@
           </figure>
           <figure class="research-result-card">
             <div class="research-result-image">
-              <img src="images/chart c.png" alt="Confidence-minus-clarity gap by segment: confused +5 to -3, semi-clear +1 to -4, overconfident +31 to -2, pressured +9 to +1" loading="lazy" decoding="async" width="600" height="400">
+              <img src="/images/chart c.png" alt="Confidence-minus-clarity gap by segment: confused +5 to -3, semi-clear +1 to -4, overconfident +31 to -2, pressured +9 to +1" loading="lazy" decoding="async" width="600" height="400">
             </div>
             <figcaption>
               <span class="research-result-tag">Confidence analysis</span>
@@ -816,7 +937,7 @@
           </figure>
           <figure class="research-result-card">
             <div class="research-result-image">
-              <img src="images/chart d.png" alt="Outcomes among 230 students: 154 high improvement (67%), 50 moderate improvement (22%), and 26 with minimal change (11%)" loading="lazy" decoding="async" width="600" height="400">
+              <img src="/images/chart d.png" alt="Outcomes among 230 students: 154 high improvement (67%), 50 moderate improvement (22%), and 26 with minimal change (11%)" loading="lazy" decoding="async" width="600" height="400">
             </div>
             <figcaption>
               <span class="research-result-tag">Outcome distribution</span>
@@ -920,6 +1041,25 @@
   </div>
 
   <script>
+    const estoniaCorrespondence = document.querySelector('.estonia-correspondence');
+    if (estoniaCorrespondence) {
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const estoniaObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              estoniaCorrespondence.classList.add('estonia-correspondence-visible');
+              estoniaCorrespondence.classList.remove('estonia-correspondence-pending');
+              estoniaObserver.unobserve(estoniaCorrespondence);
+            }
+          });
+        }, {threshold:.18});
+        estoniaObserver.observe(estoniaCorrespondence);
+        estoniaCorrespondence.classList.add('estonia-correspondence-pending');
+      } else {
+        estoniaCorrespondence.classList.add('estonia-correspondence-visible');
+      }
+    }
+
     const revealElements = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const revealObserver = new IntersectionObserver(entries => {
