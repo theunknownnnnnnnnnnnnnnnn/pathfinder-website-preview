@@ -114,7 +114,7 @@
     .institution-list{overflow:hidden;border-top:1px solid rgba(8,8,8,.14)}
     .institution-track{display:flex;width:max-content;animation:institutionMarquee 40s linear infinite}
     .institution-sequence{display:flex;flex:0 0 auto;align-items:center;gap:clamp(48px,4.5vw,76px);
-      padding-right:clamp(48px,4.5vw,76px)}
+      padding-right:clamp(220px,19vw,320px)}
     .institution-sequence>div{box-sizing:border-box;flex:0 0 clamp(280px,23vw,330px);width:clamp(280px,23vw,330px);
       min-width:280px;min-height:126px;padding:16px 12px 14px;display:flex;flex-direction:column;
       align-items:center;justify-content:center;text-align:center;color:var(--ink);overflow:visible}
@@ -133,7 +133,11 @@
       font-family:var(--mono);font-size:10px;line-height:1.55;text-align:center;text-transform:uppercase;
       letter-spacing:.055em;white-space:normal;overflow-wrap:anywhere;word-break:normal}
     .institution-note{padding:10px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
-    @keyframes institutionMarquee{to{transform:translateX(-50%)}}
+    @keyframes institutionMarquee{
+      0%{transform:translateX(0)}
+      90%{transform:translateX(-50%)}
+      100%{transform:translateX(-50%)}
+    }
     @media(hover:hover) and (pointer:fine){
       .institution-band:hover .institution-track{animation-play-state:paused}
     }
